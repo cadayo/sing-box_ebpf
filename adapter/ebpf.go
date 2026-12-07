@@ -7,7 +7,7 @@ import (
 
 // EBPFDiagnosticsSchemaVersion versions the complete GetEBPFDiagnostics
 // response. It remains available even when no eBPF inbound is running.
-const EBPFDiagnosticsSchemaVersion = 39
+const EBPFDiagnosticsSchemaVersion = 40
 
 // EBPFDiagnosticsProvider exposes a running inbound's eBPF state to the
 // sing-box API without coupling the API service to the optional eBPF package.
@@ -249,15 +249,28 @@ type EBPFRecoveryStatus struct {
 }
 
 type EBPFCgroupReclaimDiagnostics struct {
-	Scans               uint64 `json:"scans"`
-	ScannedEntries      uint64 `json:"scanned_entries"`
-	CandidateDuplicates uint64 `json:"candidate_duplicates"`
-	ReclaimedSockets    uint64 `json:"reclaimed_sockets"`
-	SkippedScans        uint64 `json:"skipped_scans"`
-	LastSkipReason      string `json:"last_skip_reason"`
-	Failures            uint64 `json:"failures"`
-	Pressure            bool   `json:"pressure"`
-	PressureActivations uint64 `json:"pressure_activations"`
+	Scans                 uint64 `json:"scans"`
+	ScannedEntries        uint64 `json:"scanned_entries"`
+	CandidateDuplicates   uint64 `json:"candidate_duplicates"`
+	ReclaimedSockets      uint64 `json:"reclaimed_sockets"`
+	SkippedScans          uint64 `json:"skipped_scans"`
+	LastSkipReason        string `json:"last_skip_reason"`
+	Failures              uint64 `json:"failures"`
+	Pressure              bool   `json:"pressure"`
+	PressureActivations   uint64 `json:"pressure_activations"`
+	NamespaceChecks       uint64 `json:"namespace_checks"`
+	SocketDumps           uint64 `json:"socket_dumps"`
+	DumpCookies           uint64 `json:"dump_cookies"`
+	NamespaceTimeNS       uint64 `json:"namespace_time_ns"`
+	DumpTimeNS            uint64 `json:"dump_time_ns"`
+	Backend               string `json:"backend"`
+	FallbackReason        string `json:"fallback_reason"`
+	ReconcileIntervalNS   int64  `json:"reconcile_interval_ns"`
+	DestroyEvents         uint64 `json:"destroy_events"`
+	DestroyReclaimed      uint64 `json:"destroy_reclaimed"`
+	DestroyLossIncidents  uint64 `json:"destroy_loss_incidents"`
+	DestroyQueueOverflows uint64 `json:"destroy_queue_overflows"`
+	DestroyReaderFailures uint64 `json:"destroy_reader_failures"`
 }
 
 type EBPFPolicyStatus struct {

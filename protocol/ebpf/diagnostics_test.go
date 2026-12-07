@@ -307,8 +307,8 @@ func TestEBPFDiagnosticsIncludesEffectiveTCState(t *testing.T) {
 }
 
 func TestEBPFDiagnosticsSchemaVersionIncludesEffectiveRuntimeFields(t *testing.T) {
-	if adapter.EBPFDiagnosticsSchemaVersion != 39 {
-		t.Fatalf("schema version = %d, want 39 after cgroup reclaim diagnostics update", adapter.EBPFDiagnosticsSchemaVersion)
+	if adapter.EBPFDiagnosticsSchemaVersion != 40 {
+		t.Fatalf("schema version = %d, want 40 after cgroup maintenance cost diagnostics update", adapter.EBPFDiagnosticsSchemaVersion)
 	}
 	diagnostics := diagnosticsForAPI(EBPFDiagnostics{
 		SchemaVersion: adapter.EBPFDiagnosticsSchemaVersion,
@@ -316,8 +316,8 @@ func TestEBPFDiagnosticsSchemaVersionIncludesEffectiveRuntimeFields(t *testing.T
 			CgroupAttachMode: "link_create",
 		},
 	})
-	if diagnostics.SchemaVersion != 39 {
-		t.Fatalf("diagnostics schema version = %d, want 39", diagnostics.SchemaVersion)
+	if diagnostics.SchemaVersion != 40 {
+		t.Fatalf("diagnostics schema version = %d, want 40", diagnostics.SchemaVersion)
 	}
 }
 

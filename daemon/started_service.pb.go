@@ -9447,18 +9447,31 @@ func (x *EBPFRecoveryStatus) GetCgroupReclaim() *EBPFCgroupReclaimDiagnostics {
 }
 
 type EBPFCgroupReclaimDiagnostics struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Scans               uint64                 `protobuf:"varint,1,opt,name=scans,proto3" json:"scans,omitempty"`
-	ScannedEntries      uint64                 `protobuf:"varint,2,opt,name=scannedEntries,proto3" json:"scannedEntries,omitempty"`
-	CandidateDuplicates uint64                 `protobuf:"varint,3,opt,name=candidateDuplicates,proto3" json:"candidateDuplicates,omitempty"`
-	ReclaimedSockets    uint64                 `protobuf:"varint,4,opt,name=reclaimedSockets,proto3" json:"reclaimedSockets,omitempty"`
-	SkippedScans        uint64                 `protobuf:"varint,5,opt,name=skippedScans,proto3" json:"skippedScans,omitempty"`
-	LastSkipReason      string                 `protobuf:"bytes,6,opt,name=lastSkipReason,proto3" json:"lastSkipReason,omitempty"`
-	Failures            uint64                 `protobuf:"varint,7,opt,name=failures,proto3" json:"failures,omitempty"`
-	Pressure            bool                   `protobuf:"varint,8,opt,name=pressure,proto3" json:"pressure,omitempty"`
-	PressureActivations uint64                 `protobuf:"varint,9,opt,name=pressureActivations,proto3" json:"pressureActivations,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Scans                 uint64                 `protobuf:"varint,1,opt,name=scans,proto3" json:"scans,omitempty"`
+	ScannedEntries        uint64                 `protobuf:"varint,2,opt,name=scannedEntries,proto3" json:"scannedEntries,omitempty"`
+	CandidateDuplicates   uint64                 `protobuf:"varint,3,opt,name=candidateDuplicates,proto3" json:"candidateDuplicates,omitempty"`
+	ReclaimedSockets      uint64                 `protobuf:"varint,4,opt,name=reclaimedSockets,proto3" json:"reclaimedSockets,omitempty"`
+	SkippedScans          uint64                 `protobuf:"varint,5,opt,name=skippedScans,proto3" json:"skippedScans,omitempty"`
+	LastSkipReason        string                 `protobuf:"bytes,6,opt,name=lastSkipReason,proto3" json:"lastSkipReason,omitempty"`
+	Failures              uint64                 `protobuf:"varint,7,opt,name=failures,proto3" json:"failures,omitempty"`
+	Pressure              bool                   `protobuf:"varint,8,opt,name=pressure,proto3" json:"pressure,omitempty"`
+	PressureActivations   uint64                 `protobuf:"varint,9,opt,name=pressureActivations,proto3" json:"pressureActivations,omitempty"`
+	NamespaceChecks       uint64                 `protobuf:"varint,10,opt,name=namespaceChecks,proto3" json:"namespaceChecks,omitempty"`
+	SocketDumps           uint64                 `protobuf:"varint,11,opt,name=socketDumps,proto3" json:"socketDumps,omitempty"`
+	DumpCookies           uint64                 `protobuf:"varint,12,opt,name=dumpCookies,proto3" json:"dumpCookies,omitempty"`
+	NamespaceTimeNS       uint64                 `protobuf:"varint,13,opt,name=namespaceTimeNS,proto3" json:"namespaceTimeNS,omitempty"`
+	DumpTimeNS            uint64                 `protobuf:"varint,14,opt,name=dumpTimeNS,proto3" json:"dumpTimeNS,omitempty"`
+	Backend               string                 `protobuf:"bytes,15,opt,name=backend,proto3" json:"backend,omitempty"`
+	FallbackReason        string                 `protobuf:"bytes,16,opt,name=fallbackReason,proto3" json:"fallbackReason,omitempty"`
+	ReconcileIntervalNS   int64                  `protobuf:"varint,17,opt,name=reconcileIntervalNS,proto3" json:"reconcileIntervalNS,omitempty"`
+	DestroyEvents         uint64                 `protobuf:"varint,18,opt,name=destroyEvents,proto3" json:"destroyEvents,omitempty"`
+	DestroyReclaimed      uint64                 `protobuf:"varint,19,opt,name=destroyReclaimed,proto3" json:"destroyReclaimed,omitempty"`
+	DestroyLossIncidents  uint64                 `protobuf:"varint,20,opt,name=destroyLossIncidents,proto3" json:"destroyLossIncidents,omitempty"`
+	DestroyQueueOverflows uint64                 `protobuf:"varint,21,opt,name=destroyQueueOverflows,proto3" json:"destroyQueueOverflows,omitempty"`
+	DestroyReaderFailures uint64                 `protobuf:"varint,22,opt,name=destroyReaderFailures,proto3" json:"destroyReaderFailures,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *EBPFCgroupReclaimDiagnostics) Reset() {
@@ -9550,6 +9563,97 @@ func (x *EBPFCgroupReclaimDiagnostics) GetPressure() bool {
 func (x *EBPFCgroupReclaimDiagnostics) GetPressureActivations() uint64 {
 	if x != nil {
 		return x.PressureActivations
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetNamespaceChecks() uint64 {
+	if x != nil {
+		return x.NamespaceChecks
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetSocketDumps() uint64 {
+	if x != nil {
+		return x.SocketDumps
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetDumpCookies() uint64 {
+	if x != nil {
+		return x.DumpCookies
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetNamespaceTimeNS() uint64 {
+	if x != nil {
+		return x.NamespaceTimeNS
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetDumpTimeNS() uint64 {
+	if x != nil {
+		return x.DumpTimeNS
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetBackend() string {
+	if x != nil {
+		return x.Backend
+	}
+	return ""
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetFallbackReason() string {
+	if x != nil {
+		return x.FallbackReason
+	}
+	return ""
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetReconcileIntervalNS() int64 {
+	if x != nil {
+		return x.ReconcileIntervalNS
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetDestroyEvents() uint64 {
+	if x != nil {
+		return x.DestroyEvents
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetDestroyReclaimed() uint64 {
+	if x != nil {
+		return x.DestroyReclaimed
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetDestroyLossIncidents() uint64 {
+	if x != nil {
+		return x.DestroyLossIncidents
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetDestroyQueueOverflows() uint64 {
+	if x != nil {
+		return x.DestroyQueueOverflows
+	}
+	return 0
+}
+
+func (x *EBPFCgroupReclaimDiagnostics) GetDestroyReaderFailures() uint64 {
+	if x != nil {
+		return x.DestroyReaderFailures
 	}
 	return 0
 }
@@ -11531,7 +11635,7 @@ const file_daemon_started_service_proto_rawDesc = "" +
 	"\f_lastErrorAtB\x11\n" +
 	"\x0f_lastRecoveryAtB\x0e\n" +
 	"\f_nextRetryAtB\x18\n" +
-	"\x16_cgroupQueueOverflowAt\"\xf0\x02\n" +
+	"\x16_cgroupQueueOverflowAt\"\x8e\a\n" +
 	"\x1cEBPFCgroupReclaimDiagnostics\x12\x14\n" +
 	"\x05scans\x18\x01 \x01(\x04R\x05scans\x12&\n" +
 	"\x0escannedEntries\x18\x02 \x01(\x04R\x0escannedEntries\x120\n" +
@@ -11541,7 +11645,23 @@ const file_daemon_started_service_proto_rawDesc = "" +
 	"\x0elastSkipReason\x18\x06 \x01(\tR\x0elastSkipReason\x12\x1a\n" +
 	"\bfailures\x18\a \x01(\x04R\bfailures\x12\x1a\n" +
 	"\bpressure\x18\b \x01(\bR\bpressure\x120\n" +
-	"\x13pressureActivations\x18\t \x01(\x04R\x13pressureActivations\"L\n" +
+	"\x13pressureActivations\x18\t \x01(\x04R\x13pressureActivations\x12(\n" +
+	"\x0fnamespaceChecks\x18\n" +
+	" \x01(\x04R\x0fnamespaceChecks\x12 \n" +
+	"\vsocketDumps\x18\v \x01(\x04R\vsocketDumps\x12 \n" +
+	"\vdumpCookies\x18\f \x01(\x04R\vdumpCookies\x12(\n" +
+	"\x0fnamespaceTimeNS\x18\r \x01(\x04R\x0fnamespaceTimeNS\x12\x1e\n" +
+	"\n" +
+	"dumpTimeNS\x18\x0e \x01(\x04R\n" +
+	"dumpTimeNS\x12\x18\n" +
+	"\abackend\x18\x0f \x01(\tR\abackend\x12&\n" +
+	"\x0efallbackReason\x18\x10 \x01(\tR\x0efallbackReason\x120\n" +
+	"\x13reconcileIntervalNS\x18\x11 \x01(\x03R\x13reconcileIntervalNS\x12$\n" +
+	"\rdestroyEvents\x18\x12 \x01(\x04R\rdestroyEvents\x12*\n" +
+	"\x10destroyReclaimed\x18\x13 \x01(\x04R\x10destroyReclaimed\x122\n" +
+	"\x14destroyLossIncidents\x18\x14 \x01(\x04R\x14destroyLossIncidents\x124\n" +
+	"\x15destroyQueueOverflows\x18\x15 \x01(\x04R\x15destroyQueueOverflows\x124\n" +
+	"\x15destroyReaderFailures\x18\x16 \x01(\x04R\x15destroyReaderFailures\"L\n" +
 	"\x10EBPFPolicyStatus\x128\n" +
 	"\x05epoch\x18\x01 \x01(\v2\".daemon.EBPFPolicyEpochDiagnosticsR\x05epoch\"\x9f\x01\n" +
 	"\x11EBPFCounterSample\x12\x16\n" +

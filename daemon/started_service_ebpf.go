@@ -81,6 +81,12 @@ func marshalEBPFDiagnostics(source adapter.EBPFRuntimeDiagnostics) *EBPFInboundD
 			CandidateDuplicates: state.CandidateDuplicates, ReclaimedSockets: state.ReclaimedSockets,
 			SkippedScans: state.SkippedScans, LastSkipReason: state.LastSkipReason,
 			Failures: state.Failures, Pressure: state.Pressure, PressureActivations: state.PressureActivations,
+			NamespaceChecks: state.NamespaceChecks, SocketDumps: state.SocketDumps,
+			DumpCookies: state.DumpCookies, NamespaceTimeNS: state.NamespaceTimeNS, DumpTimeNS: state.DumpTimeNS,
+			Backend: state.Backend, FallbackReason: state.FallbackReason, ReconcileIntervalNS: state.ReconcileIntervalNS,
+			DestroyEvents: state.DestroyEvents, DestroyReclaimed: state.DestroyReclaimed,
+			DestroyLossIncidents: state.DestroyLossIncidents, DestroyQueueOverflows: state.DestroyQueueOverflows,
+			DestroyReaderFailures: state.DestroyReaderFailures,
 		}
 	}
 	udpReceive := make([]*EBPFUDPReceiveDiagnostics, 0, len(source.UDP.Receive))

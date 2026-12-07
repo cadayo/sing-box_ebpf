@@ -66,6 +66,11 @@ func TestMarshalEBPFCgroupReclaim(t *testing.T) {
 		Scans: 2, ScannedEntries: 10, CandidateDuplicates: 3, ReclaimedSockets: 4,
 		SkippedScans: 5, LastSkipReason: "foreign_network_namespace", Failures: 6,
 		Pressure: true, PressureActivations: 7,
+		NamespaceChecks: 100, SocketDumps: 2, DumpCookies: 10,
+		NamespaceTimeNS: 5000000, DumpTimeNS: 1000000,
+		Backend: "socket_diag", FallbackReason: "reader failed", ReconcileIntervalNS: 10000000000,
+		DestroyEvents: 20, DestroyReclaimed: 15, DestroyLossIncidents: 2,
+		DestroyQueueOverflows: 3, DestroyReaderFailures: 1,
 	}
 	got := marshalEBPFDiagnostics(adapter.EBPFRuntimeDiagnostics{
 		Recovery: adapter.EBPFRecoveryStatus{CgroupReclaim: state},
@@ -73,7 +78,13 @@ func TestMarshalEBPFCgroupReclaim(t *testing.T) {
 	if got == nil || got.Scans != state.Scans || got.ScannedEntries != state.ScannedEntries ||
 		got.CandidateDuplicates != state.CandidateDuplicates || got.ReclaimedSockets != state.ReclaimedSockets ||
 		got.SkippedScans != state.SkippedScans || got.LastSkipReason != state.LastSkipReason ||
-		got.Failures != state.Failures || got.Pressure != state.Pressure || got.PressureActivations != state.PressureActivations {
+		got.Failures != state.Failures || got.Pressure != state.Pressure || got.PressureActivations != state.PressureActivations ||
+		got.NamespaceChecks != state.NamespaceChecks || got.SocketDumps != state.SocketDumps || got.DumpCookies != state.DumpCookies ||
+		got.NamespaceTimeNS != state.NamespaceTimeNS || got.DumpTimeNS != state.DumpTimeNS ||
+		got.Backend != state.Backend || got.FallbackReason != state.FallbackReason || got.ReconcileIntervalNS != state.ReconcileIntervalNS ||
+		got.DestroyEvents != state.DestroyEvents || got.DestroyReclaimed != state.DestroyReclaimed ||
+		got.DestroyLossIncidents != state.DestroyLossIncidents || got.DestroyQueueOverflows != state.DestroyQueueOverflows ||
+		got.DestroyReaderFailures != state.DestroyReaderFailures {
 		t.Fatalf("protobuf conversion lost cgroup reclaim evidence: %+v", got)
 	}
 }
