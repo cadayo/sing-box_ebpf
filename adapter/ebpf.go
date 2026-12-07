@@ -7,7 +7,7 @@ import (
 
 // EBPFDiagnosticsSchemaVersion versions the complete GetEBPFDiagnostics
 // response. It remains available even when no eBPF inbound is running.
-const EBPFDiagnosticsSchemaVersion = 38
+const EBPFDiagnosticsSchemaVersion = 39
 
 // EBPFDiagnosticsProvider exposes a running inbound's eBPF state to the
 // sing-box API without coupling the API service to the optional eBPF package.
@@ -229,22 +229,35 @@ type EBPFTCAssignmentStatus struct {
 }
 
 type EBPFRecoveryStatus struct {
-	CgroupRingbufDropsKnown bool       `json:"cgroup_ringbuf_drops_known"`
-	CgroupDeadlineOverflows uint64     `json:"cgroup_deadline_overflows"`
-	CgroupReaderFailures    uint64     `json:"cgroup_reader_failures"`
-	CgroupSweeps            uint64     `json:"cgroup_sweeps"`
-	CgroupPartialSweeps     uint64     `json:"cgroup_partial_sweeps"`
-	CgroupSweepFailures     uint64     `json:"cgroup_sweep_failures"`
-	CgroupRingbufDrops      uint64     `json:"cgroup_ringbuf_drops"`
-	CgroupQueueOverflows    uint64     `json:"cgroup_queue_overflows"`
-	CgroupQueueOverflowAt   *time.Time `json:"cgroup_queue_overflow_at"`
-	LastError               string     `json:"last_error"`
-	CurrentIssue            string     `json:"current_issue"`
-	LastErrorAt             *time.Time `json:"last_error_at"`
-	LastRecoveryAt          *time.Time `json:"last_recovery_at"`
-	Pending                 bool       `json:"pending"`
-	Unrecoverable           bool       `json:"unrecoverable"`
-	NextRetryAt             *time.Time `json:"next_retry_at"`
+	CgroupReclaim           *EBPFCgroupReclaimDiagnostics `json:"cgroup_reclaim,omitempty"`
+	CgroupRingbufDropsKnown bool                          `json:"cgroup_ringbuf_drops_known"`
+	CgroupDeadlineOverflows uint64                        `json:"cgroup_deadline_overflows"`
+	CgroupReaderFailures    uint64                        `json:"cgroup_reader_failures"`
+	CgroupSweeps            uint64                        `json:"cgroup_sweeps"`
+	CgroupPartialSweeps     uint64                        `json:"cgroup_partial_sweeps"`
+	CgroupSweepFailures     uint64                        `json:"cgroup_sweep_failures"`
+	CgroupRingbufDrops      uint64                        `json:"cgroup_ringbuf_drops"`
+	CgroupQueueOverflows    uint64                        `json:"cgroup_queue_overflows"`
+	CgroupQueueOverflowAt   *time.Time                    `json:"cgroup_queue_overflow_at"`
+	LastError               string                        `json:"last_error"`
+	CurrentIssue            string                        `json:"current_issue"`
+	LastErrorAt             *time.Time                    `json:"last_error_at"`
+	LastRecoveryAt          *time.Time                    `json:"last_recovery_at"`
+	Pending                 bool                          `json:"pending"`
+	Unrecoverable           bool                          `json:"unrecoverable"`
+	NextRetryAt             *time.Time                    `json:"next_retry_at"`
+}
+
+type EBPFCgroupReclaimDiagnostics struct {
+	Scans               uint64 `json:"scans"`
+	ScannedEntries      uint64 `json:"scanned_entries"`
+	CandidateDuplicates uint64 `json:"candidate_duplicates"`
+	ReclaimedSockets    uint64 `json:"reclaimed_sockets"`
+	SkippedScans        uint64 `json:"skipped_scans"`
+	LastSkipReason      string `json:"last_skip_reason"`
+	Failures            uint64 `json:"failures"`
+	Pressure            bool   `json:"pressure"`
+	PressureActivations uint64 `json:"pressure_activations"`
 }
 
 type EBPFPolicyStatus struct {

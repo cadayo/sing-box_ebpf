@@ -74,6 +74,15 @@ func marshalEBPFKernelRuntime(source adapter.EBPFKernelRuntimeDiagnostics) *EBPF
 }
 
 func marshalEBPFDiagnostics(source adapter.EBPFRuntimeDiagnostics) *EBPFInboundDiagnostics {
+	var reclaim *EBPFCgroupReclaimDiagnostics
+	if state := source.Recovery.CgroupReclaim; state != nil {
+		reclaim = &EBPFCgroupReclaimDiagnostics{
+			Scans: state.Scans, ScannedEntries: state.ScannedEntries,
+			CandidateDuplicates: state.CandidateDuplicates, ReclaimedSockets: state.ReclaimedSockets,
+			SkippedScans: state.SkippedScans, LastSkipReason: state.LastSkipReason,
+			Failures: state.Failures, Pressure: state.Pressure, PressureActivations: state.PressureActivations,
+		}
+	}
 	udpReceive := make([]*EBPFUDPReceiveDiagnostics, 0, len(source.UDP.Receive))
 	for _, receive := range source.UDP.Receive {
 		udpReceive = append(udpReceive, &EBPFUDPReceiveDiagnostics{
@@ -169,6 +178,7 @@ func marshalEBPFDiagnostics(source adapter.EBPFRuntimeDiagnostics) *EBPFInboundD
 			},
 		},
 		Recovery: &EBPFRecoveryStatus{
+			CgroupReclaim:           reclaim,
 			CgroupRingbufDropsKnown: source.Recovery.CgroupRingbufDropsKnown,
 			CgroupDeadlineOverflows: source.Recovery.CgroupDeadlineOverflows,
 			CgroupReaderFailures:    source.Recovery.CgroupReaderFailures,

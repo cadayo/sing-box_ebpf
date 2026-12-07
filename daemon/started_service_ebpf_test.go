@@ -53,6 +53,31 @@ func TestMarshalEBPFSelectionMetadata(t *testing.T) {
 	}
 }
 
+func TestMarshalEBPFCgroupReclaim(t *testing.T) {
+	if got := marshalEBPFDiagnostics(adapter.EBPFRuntimeDiagnostics{}).Recovery.CgroupReclaim; got != nil {
+		t.Fatal("absent scheduler reported as measured zero reclaim activity")
+	}
+	if got := marshalEBPFDiagnostics(adapter.EBPFRuntimeDiagnostics{
+		Recovery: adapter.EBPFRecoveryStatus{CgroupReclaim: &adapter.EBPFCgroupReclaimDiagnostics{}},
+	}).Recovery.CgroupReclaim; got == nil || got.Scans != 0 || got.Pressure {
+		t.Fatal("measured zero reclaim activity was lost")
+	}
+	state := &adapter.EBPFCgroupReclaimDiagnostics{
+		Scans: 2, ScannedEntries: 10, CandidateDuplicates: 3, ReclaimedSockets: 4,
+		SkippedScans: 5, LastSkipReason: "foreign_network_namespace", Failures: 6,
+		Pressure: true, PressureActivations: 7,
+	}
+	got := marshalEBPFDiagnostics(adapter.EBPFRuntimeDiagnostics{
+		Recovery: adapter.EBPFRecoveryStatus{CgroupReclaim: state},
+	}).Recovery.CgroupReclaim
+	if got == nil || got.Scans != state.Scans || got.ScannedEntries != state.ScannedEntries ||
+		got.CandidateDuplicates != state.CandidateDuplicates || got.ReclaimedSockets != state.ReclaimedSockets ||
+		got.SkippedScans != state.SkippedScans || got.LastSkipReason != state.LastSkipReason ||
+		got.Failures != state.Failures || got.Pressure != state.Pressure || got.PressureActivations != state.PressureActivations {
+		t.Fatalf("protobuf conversion lost cgroup reclaim evidence: %+v", got)
+	}
+}
+
 type testEBPFInbound struct {
 	tag         string
 	diagnostics adapter.EBPFRuntimeDiagnostics
